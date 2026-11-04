@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog][keepachangelog], and this project adheres to [Semantic Versioning][semver].
 
+[Unreleased]
+
+### Fixed
+
+- deduplicate overloaded types for `xtryify` function
+
 [v0.12.1] | 2026-08-30
 ----------------------
 

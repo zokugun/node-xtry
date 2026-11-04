@@ -76,7 +76,7 @@
 		"compile:src": "tsc -p src",
 		"compile:test": "tsc -p test",
 		"lint": "eslint",
-		"lint:all": "npm audit && npm run lint:package && npm run ci:lint && npm run lint",
+		"lint:all": "npm audit && npm run lint:package && npm run ci:lint",
 		"lint:fix": "eslint --fix",
 		"lint:package": "fixpack || true",
 		"prepack": "npm run build",

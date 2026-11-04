@@ -1,7 +1,7 @@
 /* eslint-disable ts/no-explicit-any */
 
 import type { Result } from './result.js';
-import type { NotPromise } from './utils/types.js';
+import type { NotPromise, UniqueOverload } from './utils/types.js';
 
 import { xtryAsync, xtryAsyncIterable, xtrySync, xtrySyncIterable } from './try.js';
 
@@ -70,16 +70,16 @@ type OverloadsUnion<Fn extends Function> = Fn extends {
 	(...args: infer A9): infer R9;
 	(...args: infer A10): infer R10;
 }
-	? ((...args: A1) => R1)
-	| ((...args: A2) => R2)
-	| ((...args: A3) => R3)
-	| ((...args: A4) => R4)
-	| ((...args: A5) => R5)
-	| ((...args: A6) => R6)
-	| ((...args: A7) => R7)
-	| ((...args: A8) => R8)
-	| ((...args: A9) => R9)
-	| ((...args: A10) => R10)
+	? UniqueOverload<A1, R1, []>
+	| UniqueOverload<A2, R2, [A1]>
+	| UniqueOverload<A3, R3, [A1, A2]>
+	| UniqueOverload<A4, R4, [A1, A2, A3]>
+	| UniqueOverload<A5, R5, [A1, A2, A3, A4]>
+	| UniqueOverload<A6, R6, [A1, A2, A3, A4, A5]>
+	| UniqueOverload<A7, R7, [A1, A2, A3, A4, A5, A6]>
+	| UniqueOverload<A8, R8, [A1, A2, A3, A4, A5, A6, A7]>
+	| UniqueOverload<A9, R9, [A1, A2, A3, A4, A5, A6, A7, A8]>
+	| UniqueOverload<A10, R10, [A1, A2, A3, A4, A5, A6, A7, A8, A9]>
 	: Fn;
 
 type UnionToIntersection<U> = (U extends unknown ? (k: U) => void : never) extends (k: infer I) => void ? I : never;
