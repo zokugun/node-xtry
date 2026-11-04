@@ -5,7 +5,8 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog][keepachangelog], and this project adheres to [Semantic Versioning][semver].
 
-[Unreleased]
+[v0.12.2] | 2026-11-04
+----------------------
 
 ### Fixed
 
@@ -255,32 +256,33 @@ The format is based on [Keep a Changelog][keepachangelog], and this project adhe
 
 [keepachangelog]: https://keepachangelog.com/en/2.0.0/
 [semver]: https://semver.org/spec/v2.0.0.html
-[unreleased]: https://github.com/zokugun/node-fs-extra-plus/compare/v0.12.1...HEAD
-[v0.12.1]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.12.1
-[v0.12.0]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.12.0
-[v0.11.6]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.11.6
-[v0.11.5]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.11.5
-[v0.11.4]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.11.4
-[v0.11.3]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.11.3
-[v0.11.2]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.11.2
-[v0.11.1]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.11.1
-[v0.11.0]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.11.0
-[v0.10.1]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.10.1
-[v0.10.0]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.10.0
-[v0.9.1]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.9.1
-[v0.9.0]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.9.0
-[v0.8.0]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.8.0
-[v0.7.2]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.7.2
-[v0.7.1]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.7.1
-[v0.7.0]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.7.0
-[v0.6.4]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.6.4
-[v0.6.3]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.6.3
-[v0.6.2]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.6.2
-[v0.6.1]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.6.1
-[v0.6.0]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.6.0
-[v0.5.0]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.5.0
-[v0.4.1]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.4.1
-[v0.4.0]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.4.0
-[v0.3.0]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.3.0
-[v0.2.0]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.2.0
-[v0.1.0]: https://github.com/zokugun/node-fs-extra-plus/releases/tag/v0.1.0
+[unreleased]: https://github.com/zokugun/node-xtry/compare/v0.12.2...HEAD
+[v0.12.2]: https://github.com/zokugun/node-xtry/releases/tag/v0.12.2
+[v0.12.1]: https://github.com/zokugun/node-xtry/releases/tag/v0.12.1
+[v0.12.0]: https://github.com/zokugun/node-xtry/releases/tag/v0.12.0
+[v0.11.6]: https://github.com/zokugun/node-xtry/releases/tag/v0.11.6
+[v0.11.5]: https://github.com/zokugun/node-xtry/releases/tag/v0.11.5
+[v0.11.4]: https://github.com/zokugun/node-xtry/releases/tag/v0.11.4
+[v0.11.3]: https://github.com/zokugun/node-xtry/releases/tag/v0.11.3
+[v0.11.2]: https://github.com/zokugun/node-xtry/releases/tag/v0.11.2
+[v0.11.1]: https://github.com/zokugun/node-xtry/releases/tag/v0.11.1
+[v0.11.0]: https://github.com/zokugun/node-xtry/releases/tag/v0.11.0
+[v0.10.1]: https://github.com/zokugun/node-xtry/releases/tag/v0.10.1
+[v0.10.0]: https://github.com/zokugun/node-xtry/releases/tag/v0.10.0
+[v0.9.1]: https://github.com/zokugun/node-xtry/releases/tag/v0.9.1
+[v0.9.0]: https://github.com/zokugun/node-xtry/releases/tag/v0.9.0
+[v0.8.0]: https://github.com/zokugun/node-xtry/releases/tag/v0.8.0
+[v0.7.2]: https://github.com/zokugun/node-xtry/releases/tag/v0.7.2
+[v0.7.1]: https://github.com/zokugun/node-xtry/releases/tag/v0.7.1
+[v0.7.0]: https://github.com/zokugun/node-xtry/releases/tag/v0.7.0
+[v0.6.4]: https://github.com/zokugun/node-xtry/releases/tag/v0.6.4
+[v0.6.3]: https://github.com/zokugun/node-xtry/releases/tag/v0.6.3
+[v0.6.2]: https://github.com/zokugun/node-xtry/releases/tag/v0.6.2
+[v0.6.1]: https://github.com/zokugun/node-xtry/releases/tag/v0.6.1
+[v0.6.0]: https://github.com/zokugun/node-xtry/releases/tag/v0.6.0
+[v0.5.0]: https://github.com/zokugun/node-xtry/releases/tag/v0.5.0
+[v0.4.1]: https://github.com/zokugun/node-xtry/releases/tag/v0.4.1
+[v0.4.0]: https://github.com/zokugun/node-xtry/releases/tag/v0.4.0
+[v0.3.0]: https://github.com/zokugun/node-xtry/releases/tag/v0.3.0
+[v0.2.0]: https://github.com/zokugun/node-xtry/releases/tag/v0.2.0
+[v0.1.0]: https://github.com/zokugun/node-xtry/releases/tag/v0.1.0
