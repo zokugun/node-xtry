@@ -66,22 +66,24 @@
 		}
 	},
 	"scripts": {
+		"audit": "xlint-deps audit",
 		"audit:fix": "npm audit fix --min-release-age=0",
 		"build": "npm run clean && npm run build:out",
 		"build:out": "tsc-leda generate",
 		"build:package": "tsc-leda update-package && npm run lint:package",
+		"changelog:unrelease": "bump-changelog unrelease",
 		"ci:lint": "zizmor .",
 		"ci:lint:fix": "zizmor . --fix=all",
 		"clean": "rimraf .src .test lib",
 		"compile:src": "tsc -p src",
 		"compile:test": "tsc -p test",
 		"lint": "eslint",
-		"lint:all": "npm audit && npm run lint:package && npm run ci:lint",
+		"lint:all": "npm run audit && npm run lint:package && npm run ci:lint",
 		"lint:fix": "eslint --fix",
 		"lint:package": "fixpack || true",
 		"prepack": "npm run build",
 		"prepare": "husky; npm run lint:package",
-		"release": "release-it",
+		"release": "bump-n-ship release",
 		"test": "vitest run --reporter tree",
 		"test:coverage": "vitest run --reporter tree --coverage --coverage.reporter text",
 		"test:ui": "vitest --ui --coverage",
@@ -89,6 +91,7 @@
 		"update:artifacts": "artifact update",
 		"update:ci": "pinact run -min-age 7 -update",
 		"update:deps": "taze --all",
+		"version": "bump-changelog bump",
 		"watch:build": "tsc-watch -p src --onSuccess 'npm run build'",
 		"watch:src": "tsc-watch -p src",
 		"watch:test": "tsc-watch -p test"
@@ -101,6 +104,8 @@
 		"@types/node": "20.19.43",
 		"@vitest/coverage-v8": "4.1.12",
 		"@vitest/ui": "4.1.12",
+		"@zokugun/bump-changelog": "0.2.0",
+		"@zokugun/bump-n-ship": "0.3.1",
 		"@zokugun/eslint-config": "0.2.1",
 		"@zokugun/eslint-config-data": "0.2.1",
 		"@zokugun/eslint-config-glossary": "0.2.0",
@@ -110,58 +115,40 @@
 		"@zokugun/eslint-config-style": "0.3.1",
 		"@zokugun/eslint-config-test": "0.2.0",
 		"@zokugun/eslint-config-ts": "0.3.2",
-		"@zokugun/fs-extra-plus": "0.6.2",
-		"@zokugun/tsc-leda": "0.9.0",
-		"eslint": "10.13.0",
+		"@zokugun/fs-extra-plus": "0.8.1",
+		"@zokugun/tsc-leda": "0.9.5",
+		"@zokugun/vitest-toolkit": "0.4.1",
+		"@zokugun/xlint-deps": "0.3.0",
+		"eslint": "10.16.0",
 		"fixpack": "4.0.0",
 		"fs-extra": "11.3.5",
 		"globby": "16.2.0",
 		"husky": "9.1.7",
 		"lint-staged": "16.4.0",
-		"release-it": "20.2.1",
-		"rimraf": "6.1.4",
+		"rimraf": "6.1.5",
 		"taze": "19.17.2",
 		"tsc-watch": "7.2.1",
 		"typescript": "5.9.3",
 		"vitest": "4.1.12"
 	},
 	"overrides": {
-		"@eslint/config-array": {
-			"minimatch": "11.0.1"
-		},
-		"@inquirer/core": {
-			"mute-stream": "3.0.0"
-		},
-		"@mdit-vue/shared": {
-			"markdown-it": "14.3.3"
-		},
-		"@octokit/request": {
-			"content-type": "2.1.0"
-		},
 		"@typescript-eslint/typescript-estree": {
-			"minimatch": "11.0.1"
-		},
-		"ajv": {
-			"fast-uri": "3.1.9"
+			"minimatch": "11.0.11"
 		},
 		"eslint": {
-			"minimatch": "11.0.1"
+			"cross-spawn": "7.1.1"
 		},
 		"eslint-plugin-import-x": {
-			"minimatch": "11.0.1"
-		},
-		"get-uri": {
-			"basic-ftp": "6.2.3"
+			"minimatch": "11.0.11"
 		},
 		"micromark-extension-math": {
 			"katex": "0.18.2"
 		},
-		"release-it": {
-			"undici": "7.30.1"
+		"tsc-watch": {
+			"cross-spawn": "7.1.1"
 		}
 	},
 	"allowScripts": {
-		"@zokugun/cli-utils": true,
 		"fsevents": true,
 		"unrs-resolver": true
 	},
