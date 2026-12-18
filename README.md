@@ -58,7 +58,7 @@ export type FoobarError = { type: 'FOOBAR'; message: string };
 async function foobar(): Result<number, FoobarError> {
    const result = await xtry(fetchUserFromApi());
 
-   if(fails) {
+   if(result.fails) {
       return err({ type: 'FOOBAR', message: 'The promise has failed...' });
    }
 

@@ -1,26 +1,22 @@
-import type { Callback, MaybePromise, NonPromiseCallback, PromiseCallback } from './utils/types.js';
+import type { AsyncIterableResolvable, AsyncResolvable, MaybePromise, Resolvable, SyncIterableResolvable, SyncResolvable } from '@zokugun/ts-type-lite';
 
 import { err, ok, type Result } from './result.js';
 import { isAsyncIterable } from './utils/is-async-iterable.js';
 import { isPromiseLike } from './utils/is-promise-like.js';
 import { isSyncIterable } from './utils/is-sync-iterable.js';
 
-type AsyncIterableCallback<T> = (() => AsyncIterable<T>) | AsyncIterable<T>;
 type AsyncIterableResult<T, E> = AsyncIterable<VoidableResult<T, E>>;
 type ErrorHandler<T> = (error: unknown) => T | undefined;
-type SyncIterableCallback<T> = (() => Iterable<T>) | Iterable<T>;
 type SyncIterableResult<T, E> = Iterable<VoidableResult<T, E>>;
 // eslint-disable-next-line ts/no-invalid-void-type
 type VoidableResult<T, E> = E extends void ? Result<T, unknown> : Result<T, E>;
-
-export function xtry<T, E = unknown>(iterable: SyncIterableCallback<T>, handler?: ErrorHandler<E>): SyncIterableResult<T, E>;
-export function xtry<T, E = unknown>(iterable: AsyncIterableCallback<T>, handler?: ErrorHandler<E>): AsyncIterableResult<T, E>;
-export function xtry<T, E = unknown>(func: NonPromiseCallback<T>, handler?: ErrorHandler<E>): VoidableResult<T, E>;
-export function xtry<T, E = unknown>(func: PromiseCallback<T>, handler?: ErrorHandler<E>): Promise<VoidableResult<T, E>>;
-export function xtry<T, E = unknown>(func: AsyncIterableCallback<T> | Callback<T> | SyncIterableCallback<T>, handler?: ErrorHandler<E>): AsyncIterableResult<T, E> | MaybePromise<VoidableResult<T, E>> | SyncIterableResult<T, E> { // {{{
+export function xtry<T, E = unknown>(iterable: SyncIterableResolvable<T>, handler?: ErrorHandler<E>): SyncIterableResult<T, E>;
+export function xtry<T, E = unknown>(iterable: AsyncIterableResolvable<T>, handler?: ErrorHandler<E>): AsyncIterableResult<T, E>;
+export function xtry<T, E = unknown>(func: SyncResolvable<T>, handler?: ErrorHandler<E>): VoidableResult<T, E>;
+export function xtry<T, E = unknown>(func: AsyncResolvable<T>, handler?: ErrorHandler<E>): Promise<VoidableResult<T, E>>;
+export function xtry<T, E = unknown>(func: AsyncIterableResolvable<T> | Resolvable<T> | SyncIterableResolvable<T>, handler?: ErrorHandler<E>): AsyncIterableResult<T, E> | MaybePromise<VoidableResult<T, E>> | SyncIterableResult<T, E> { // {{{
 	try {
 		const value = typeof func === 'function' ? func() : func;
-
 
 		if(isPromiseLike(value as MaybePromise<T>)) {
 			return Promise.resolve(value as MaybePromise<T>).then(
@@ -47,7 +43,7 @@ export function xtry<T, E = unknown>(func: AsyncIterableCallback<T> | Callback<T
 	}
 } // }}}
 
-export async function xtryAsync<T, E = unknown>(func: PromiseCallback<T>, handler?: ErrorHandler<E>): Promise<VoidableResult<T, E>> { // {{{
+export async function xtryAsync<T, E = unknown>(func: AsyncResolvable<T>, handler?: ErrorHandler<E>): Promise<VoidableResult<T, E>> { // {{{
 	try {
 		const value = await (func instanceof Promise || isAsyncIterable<T>(func) ? func : Promise.resolve().then(func));
 
@@ -103,7 +99,7 @@ export function xtryAsyncIterable<T, E = unknown>(iterable: (() => MaybePromise<
 	return iterate();
 } // }}}
 
-export function xtrySync<T, E = unknown>(func: NonPromiseCallback<T>, handler?: ErrorHandler<E>): VoidableResult<T, E> { // {{{
+export function xtrySync<T, E = unknown>(func: SyncResolvable<T>, handler?: ErrorHandler<E>): VoidableResult<T, E> { // {{{
 	try {
 		const value = func();
 

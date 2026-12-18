@@ -1,4 +1,4 @@
-import type { Callback, MaybePromise, NonPromiseCallback, PromiseCallback } from './utils/types.js';
+import type { AsyncResolvable, MaybePromise, Resolvable, SyncResolvable } from '@zokugun/ts-type-lite';
 
 import { type Failure, ok, type Result, type Success } from './result.js';
 import { isPromiseLike } from './utils/is-promise-like.js';
@@ -18,14 +18,14 @@ export type XDeferSync<E> = {
 };
 
 /* eslint-disable ts/unified-signatures */
-export function xdefer<E, Args extends unknown[]>(callback: NonPromiseCallback<Result<void, E>, Args>, thisArg?: object | null, ...args: Args): XDeferSync<E>;
-export function xdefer<E, Args extends unknown[]>(callback: NonPromiseCallback<Result<unknown, E>, Args>, thisArg?: object | null, ...args: Args): XDeferSync<E>;
+export function xdefer<E, Args extends unknown[]>(callback: SyncResolvable<Result<void, E>, Args>, thisArg?: object | null, ...args: Args): XDeferSync<E>;
+export function xdefer<E, Args extends unknown[]>(callback: SyncResolvable<Result<unknown, E>, Args>, thisArg?: object | null, ...args: Args): XDeferSync<E>;
 export function xdefer<E>(callback: Promise<Result<void, E>>): XDeferAsync<E>;
 export function xdefer<E>(callback: Promise<Result<unknown, E>>): XDeferAsync<E>;
 export function xdefer<E, Args extends unknown[]>(callback: (...args: Args) => Promise<Result<void, E>>, thisArg?: object | null, ...args: Args): XDeferAsync<E>;
 export function xdefer<E, Args extends unknown[]>(callback: (...args: Args) => Promise<Result<unknown, E>>, thisArg?: object | null, ...args: Args): XDeferAsync<E>;
 /* eslint-enable ts/unified-signatures */
-export function xdefer<E, Args extends unknown[]>(callback: Callback<Result<unknown, E>, Args>, thisArg?: object | null, ...args: Args): XDeferAsync<E> | XDeferSync<E> {
+export function xdefer<E, Args extends unknown[]>(callback: Resolvable<Result<unknown, E>, Args>, thisArg?: object | null, ...args: Args): XDeferAsync<E> | XDeferSync<E> {
 	// eslint-disable-next-line ts/promise-function-async
 	return ((result?: Result<unknown, E>) => {
 		const finalize = (deferResult: Result<unknown, E>): Result<unknown, E> | Success<void> => {
@@ -68,7 +68,7 @@ export function xdeferAsync<E>(callback: Promise<Result<unknown, E>>): XDeferAsy
 export function xdeferAsync<E, Args extends unknown[]>(callback: (...args: Args) => Promise<Result<void, E>>, thisArg?: object | null, ...args: Args): XDeferAsync<E>;
 export function xdeferAsync<E, Args extends unknown[]>(callback: (...args: Args) => Promise<Result<unknown, E>>, thisArg?: object | null, ...args: Args): XDeferAsync<E>;
 /* eslint-enable ts/unified-signatures */
-export function xdeferAsync<E, Args extends unknown[]>(callback: PromiseCallback<Result<unknown, E>, Args>, thisArg?: object | null, ...args: Args): XDeferAsync<E> {
+export function xdeferAsync<E, Args extends unknown[]>(callback: AsyncResolvable<Result<unknown, E>, Args>, thisArg?: object | null, ...args: Args): XDeferAsync<E> {
 	return (async (result?: Result<unknown, E>) => {
 		let deferResult: Result<unknown, E>;
 
@@ -95,12 +95,12 @@ export function xdeferAsync<E, Args extends unknown[]>(callback: PromiseCallback
 }
 
 /* eslint-disable ts/unified-signatures */
-export function xdeferSync<E>(callback: NonPromiseCallback<Result<void, E>>): XDeferSync<E>;
-export function xdeferSync<E>(callback: NonPromiseCallback<Result<unknown, E>>): XDeferSync<E>;
-export function xdeferSync<E, Args extends unknown[]>(callback: NonPromiseCallback<Result<void, E>, Args>, thisArg?: object | null, ...args: Args): XDeferSync<E>;
-export function xdeferSync<E, Args extends unknown[]>(callback: NonPromiseCallback<Result<unknown, E>, Args>, thisArg?: object | null, ...args: Args): XDeferSync<E>;
+export function xdeferSync<E>(callback: SyncResolvable<Result<void, E>>): XDeferSync<E>;
+export function xdeferSync<E>(callback: SyncResolvable<Result<unknown, E>>): XDeferSync<E>;
+export function xdeferSync<E, Args extends unknown[]>(callback: SyncResolvable<Result<void, E>, Args>, thisArg?: object | null, ...args: Args): XDeferSync<E>;
+export function xdeferSync<E, Args extends unknown[]>(callback: SyncResolvable<Result<unknown, E>, Args>, thisArg?: object | null, ...args: Args): XDeferSync<E>;
 /* eslint-enable ts/unified-signatures */
-export function xdeferSync<E, Args extends unknown[]>(callback: NonPromiseCallback<Result<unknown, E>, Args>, thisArg?: object | null, ...args: Args): XDeferSync<E> {
+export function xdeferSync<E, Args extends unknown[]>(callback: SyncResolvable<Result<unknown, E>, Args>, thisArg?: object | null, ...args: Args): XDeferSync<E> {
 	return ((result?: Result<unknown, E>) => {
 		const deferResult = thisArg ? callback.apply(thisArg, args) : callback(...args);
 

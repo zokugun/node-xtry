@@ -9,3 +9,5 @@ format:
   - esm
   - cjs
 outDir: lib
+bundle:
+  - '@zokugun/ts-type-lite'

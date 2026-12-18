@@ -32,7 +32,6 @@ export function ok<T>(value?: T): Success<T> {
 	return {
 		error: undefined,
 		fails: false,
-
 		value: value as T,
 	};
 }

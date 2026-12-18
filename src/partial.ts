@@ -1,5 +1,5 @@
+import type { MaybePromise, NonPromise } from '@zokugun/ts-type-lite';
 import type { Failure, Result, Success } from './result.js';
-import type { MaybePromise, NotPromise } from './utils/types.js';
 
 import { isPromiseLike } from './utils/is-promise-like.js';
 
@@ -48,11 +48,11 @@ export function yok<T>(value?: T): YSuccess<T> {
 		error: undefined,
 		fails: false,
 		success: true,
-
 		value: value as T,
 	};
 }
-export function yres<T, E>(result: NotPromise<Result<T, E>>): YRResult<T, E>;
+
+export function yres<T, E>(result: NonPromise<Result<T, E>>): YRResult<T, E>;
 export function yres<T, E>(result: Promise<Result<T, E>>): Promise<YRResult<T, E>>;
 export function yres<T, E>(result: MaybePromise<Result<T, E>>): MaybePromise<YRResult<T, E>> {
 	if(isPromiseLike(result)) {
@@ -66,7 +66,7 @@ export async function yresAsync<T, E>(promise: Promise<Result<T, E>>): Promise<Y
 	return promise.then(yresSync);
 }
 
-export function yresSync<T, E>(result: NotPromise<Result<T, E>>): YRResult<T, E> {
+export function yresSync<T, E>(result: NonPromise<Result<T, E>>): YRResult<T, E> {
 	if(result.fails) {
 		return result;
 	}

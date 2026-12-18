@@ -1,3 +1,5 @@
+export type * from '@zokugun/ts-type-lite';
+
 export type { XDeferAsync, XDeferSync } from './defer.js';
 export { xdeferAsync as xdefer, xdeferSync, xdefer as xdeferUnknown } from './defer.js';
 
@@ -15,7 +17,7 @@ export { toStringFailure } from './to-string-failure.js';
 
 export { xtryAsync as xtry, xtryAsyncIterable as xtryIterable, xtrySync, xtrySyncIterable, xtry as xtryUnknown } from './try.js';
 
-export type { AsyncFunction, AsyncFunctionResult, AsyncIterableFunction, AsyncIteratableFunctionResult, AsyncIteratorElement, PreserveAsyncIterableOverloads, PreserveAsyncOverloads, PreserveSyncIterableOverloads, PreserveSyncOverloads, SyncFunction, SyncFunctionResult, SyncIterableFunction, SyncIteratableFunctionResult, SyncIteratorElement } from './tryify.js';
+export type { AsyncFunctionResult, AsyncIteratableFunctionResult, AsyncIteratorElement, PreserveAsyncIterableOverloads, PreserveAsyncOverloads, PreserveSyncIterableOverloads, PreserveSyncOverloads, SyncFunctionResult, SyncIterableFunction, SyncIteratableFunctionResult, SyncIteratorElement } from './tryify.js';
 export { xtryifyAsync as xtryify, xtryifyAsyncIterable as xtryifyIterable, xtryifySync, xtryifySyncIterable } from './tryify.js';
 
 export { map, match, unwrap, unwrapOr } from './unwrap.js';
