@@ -8,9 +8,19 @@ The format is based on [Keep a Changelog][keepachangelog], and this project adhe
 [Unreleased]
 ------------
 
+### Breaking
+
+- rename partial-result helpers: `yep` to `toYSuccess`, `yres` to `toYResult`, and `YFailure` to `YIssue`
+- redefine `yerr` as a hard-error helper and add `yech` for recoverable issues
+- rename hybrid entry-point aliases: `xtryUnknown` to `xtrySyncOrAsync`, `xdeferUnknown` to `xdeferSyncOrAsync`, and `yresUnknown` to `toYResultSyncOrAsync`
+
 ### Changed
 
 - use types from `ts-type-lite` and bundle them
+
+### Added
+
+- add `YError` partial-result type
 
 [v0.12.2] | 2026-11-04
 ----------------------

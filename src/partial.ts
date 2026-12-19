@@ -9,7 +9,9 @@ export type AsyncYResult<T, E, I> = Promise<YResult<T, E, I>>;
 
 export type YDResult<T = void, E = string, I = string> = YResult<T, E, I>;
 
-export type YFailure<I> = {
+export type YError<E> = Failure<E> & { success?: false | undefined };
+
+export type YIssue<I> = {
 	error: undefined;
 	fails: false;
 	issue: I;
@@ -17,25 +19,55 @@ export type YFailure<I> = {
 	value: undefined;
 };
 
-export type YResult<T, E, I> = Failure<E> | YFailure<I> | YSuccess<T>;
+export type YPResult<T, E> = YError<E> | YSuccess<T>;
 
-export type YSuccess<T> = {
-	success: true;
-} & Success<T>;
+export type YResult<T, E, I> = YError<E> | YIssue<I> | YSuccess<T>;
 
-type YRResult<T, E> = Failure<E> | YSuccess<T>;
+export type YSuccess<T> = Success<T> & { success: true };
 
-export function yep<T>(result: Success<T>): YSuccess<T> {
+export function toYResult<T, E>(result: NonPromise<Result<T, E>>): YPResult<T, E>;
+export function toYResult<T, E>(result: Promise<Result<T, E>>): Promise<YPResult<T, E>>;
+export function toYResult<T, E>(result: MaybePromise<Result<T, E>>): MaybePromise<YPResult<T, E>> {
+	if(isPromiseLike(result)) {
+		return result.then(toYResultSync);
+	}
+
+	return toYResultSync(result);
+}
+
+export async function toYResultAsync<T, E>(promise: Promise<Result<T, E>>): Promise<YPResult<T, E>> {
+	return promise.then(toYResultSync);
+}
+
+export function toYResultSync<T, E>(result: NonPromise<Result<T, E>>): YPResult<T, E> {
+	if(result.fails) {
+		return result;
+	}
+
+	return toYSuccess(result);
+}
+
+export function toYSuccess<T>(result: Success<T>): YSuccess<T> {
 	return {
 		...result,
 		success: true,
 	};
 }
-export function yerr<I>(issue: I): YFailure<I> {
+
+export function yech<I>(issue: I): YIssue<I> {
 	return {
 		error: undefined,
 		fails: false,
 		issue,
+		success: false,
+		value: undefined,
+	};
+}
+
+export function yerr<E>(error: E): YError<E> {
+	return {
+		error,
+		fails: true,
 		success: false,
 		value: undefined,
 	};
@@ -50,28 +82,6 @@ export function yok<T>(value?: T): YSuccess<T> {
 		success: true,
 		value: value as T,
 	};
-}
-
-export function yres<T, E>(result: NonPromise<Result<T, E>>): YRResult<T, E>;
-export function yres<T, E>(result: Promise<Result<T, E>>): Promise<YRResult<T, E>>;
-export function yres<T, E>(result: MaybePromise<Result<T, E>>): MaybePromise<YRResult<T, E>> {
-	if(isPromiseLike(result)) {
-		return result.then(yresSync);
-	}
-
-	return yresSync(result);
-}
-
-export async function yresAsync<T, E>(promise: Promise<Result<T, E>>): Promise<YRResult<T, E>> {
-	return promise.then(yresSync);
-}
-
-export function yresSync<T, E>(result: NonPromise<Result<T, E>>): YRResult<T, E> {
-	if(result.fails) {
-		return result;
-	}
-
-	return yep(result);
 }
 
 export const YOK = Object.freeze(yok());

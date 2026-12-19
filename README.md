@@ -51,7 +51,9 @@ Advanced Example
 ----------------
 
 ```typescript
-import { err, type Result, xtry } from '@zokugun/xtry';
+import type { Result } from '@zokugun/xtry';
+
+import { err, xtry } from '@zokugun/xtry';
 
 export type FoobarError = { type: 'FOOBAR'; message: string };
 
@@ -84,11 +86,15 @@ Partial Example
 `YResult` extends the base `Result` union with a `success` flag so you can distinguish "valid failure" states from true errors.
 
 ```typescript
-import { err, ok, yerr, yok, type YResult } from '@zokugun/xtry';
+import type { Result, YResult } from '@zokugun/xtry';
+
+import { err, ok, yech, yok } from '@zokugun/xtry';
+
+type MyError = { type: '#VALUE!' };
 
 function toNumber(input: string): YResult<number, MyError, 'empty-string'> {
-   if(input.length > 0) {
-      return yerr('empty-string');
+   if(input.length === 0) {
+      return yech('empty-string');
    }
 
    const floatValue = Number.parseFloat(input);
@@ -100,7 +106,7 @@ function toNumber(input: string): YResult<number, MyError, 'empty-string'> {
    return yok(floatValue);
 }
 
-function add(_x: string, _y: number): Result<number, MyError> {
+function add(_x: string, _y: string): Result<number, MyError> {
    const x = toNumber(_x);
    if(x.fails) {
       return x;
@@ -117,7 +123,7 @@ function add(_x: string, _y: number): Result<number, MyError> {
       return ok(0);
    }
 
-   return x.value + y.value;
+   return ok(x.value + y.value);
 }
 ```
 
@@ -206,16 +212,19 @@ Because the returned function already encapsulates the try/catch logic, you can 
 ### Partial Helpers
 
 ```typescript
+type YError<E> = Failure<E> & { success?: false | undefined };
+type YIssue<I> = { fails: false; success: false; issue: I; value: undefined; error: undefined };
+type YPResult<T, E> = YError<E> | YSuccess<T>;
+type YResult<T, E, I> = YError<E> | YIssue<I> | YSuccess<T>;
 type YSuccess<T> = Success<T> & { success: true };
-type YFailure<I> = { fails: false; success: false; issue: I; value: undefined; error: undefined };
-type YResult<T, E, I> = Failure<E> | YSuccess<T> | YFailure<I>;
 
+function yech<I>(issue: I): YIssue<I>;
+function yerr<E>(error: E): YError<E>;
 function yok<T>(value: T): YSuccess<T>;
-function yerr<I>(type: I): YFailure<I>;
-function yres<T, E>(result: MaybePromise<Result<T, E>>): MaybePromise<Failure<E> | YSuccess<T>>;
-function yresSync<T, E>(result: Result<T, E>): Failure<E> | YSuccess<T>;
-function yresAsync<T, E>(promise: Promise<Result<T, E>>): Promise<Failure<E> | YSuccess<T>>;
-function yep<T>(result: Success<T>): YSuccess<T>;
+function toYResult<T, E>(result: MaybePromise<Result<T, E>>): MaybePromise<YPResult<T, E>>;
+function toYResultAsync<T, E>(promise: Promise<Result<T, E>>): Promise<YPResult<T, E>>;
+function toYResultSync<T, E>(result: Result<T, E>): YPResult<T, E>;
+function toYSuccess<T>(result: Success<T>): YSuccess<T>;
 ```
 
 These helpers are useful when you need to separate soft rejections (`success: false`) from hard failures (`fails: true`).
@@ -289,14 +298,14 @@ Module Entry Points
 
 Choose the entry point that matches your environment and naming preferences:
 
-| Import Path            | Description                  | `xtry` Name                     | `xdefer` Name                         | Extra Alias                     |
-| ---------------------- | ---------------------------- | ------------------------------- | ------------------------------------- | ------------------------------- |
-| `@zokugun/xtry`        | All sync, async and hybrid   | `xtry`, `xtryAsync`, `xtrySync` | `xdefer`, `xdeferAsync`, `xdeferSync` | `yres`, `yresAsync`, `yresSync` |
-| `@zokugun/xtry/async`  | Async-only                   | `xtryAsync` as `xtry`           | `xdeferAsync` as `xdefer`             | `yresAsync` as `yres`           |
-| `@zokugun/xtry/json`   | JSON helpers                 |                                 |                                       |                                 |
-| `@zokugun/xtry/result` | Result types, `ok` and `err` |                                 |                                       |                                 |
-| `@zokugun/xtry/sync`   | Synchronous-only             | `xtrySync` as `xtry`            | `xdeferSync` as `xdefer`              | `yresSync` as `yres`            |
-| `@zokugun/xtry/unwrap` | Unwrap helpers               |                                 |                                       |                                 |
+| Import Path            | Description                  | `xtry` Name                     | `xdefer` Name                         | Extra Alias                                    |
+| ---------------------- | ---------------------------- | ------------------------------- | ------------------------------------- | ---------------------------------------------- |
+| `@zokugun/xtry`        | All sync, async and hybrid   | `xtry`, `xtryAsync`, `xtrySync` | `xdefer`, `xdeferAsync`, `xdeferSync` | `toYResult`, `toYResultAsync`, `toYResultSync` |
+| `@zokugun/xtry/async`  | Async-only                   | `xtryAsync` as `xtry`           | `xdeferAsync` as `xdefer`             | `toYResultAsync` as `toYResult`                |
+| `@zokugun/xtry/json`   | JSON helpers                 |                                 |                                       |                                                |
+| `@zokugun/xtry/result` | Result types, `ok` and `err` |                                 |                                       |                                                |
+| `@zokugun/xtry/sync`   | Synchronous-only             | `xtrySync` as `xtry`            | `xdeferSync` as `xdefer`              | `toYResultSync` as `toYResult`                 |
+| `@zokugun/xtry/unwrap` | Unwrap helpers               |                                 |                                       |                                                |
 
 All modules share the same `Result`, `Partial`, and `stringifyError` exports, so you can swap entry points without refactoring types.
 
