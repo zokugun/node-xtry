@@ -9,7 +9,7 @@ export type AsyncYResult<T, E, I> = Promise<YResult<T, E, I>>;
 
 export type YDResult<T = void, E = string, I = string> = YResult<T, E, I>;
 
-export type YError<E> = Failure<E> & { success?: false | undefined };
+export type YFailure<E> = Failure<E> & { success?: false | undefined };
 
 export type YIssue<I> = {
 	error: undefined;
@@ -19,9 +19,9 @@ export type YIssue<I> = {
 	value: undefined;
 };
 
-export type YPResult<T, E> = YError<E> | YSuccess<T>;
+export type YPResult<T, E> = YFailure<E> | YSuccess<T>;
 
-export type YResult<T, E, I> = YError<E> | YIssue<I> | YSuccess<T>;
+export type YResult<T, E, I> = YFailure<E> | YIssue<I> | YSuccess<T>;
 
 export type YSuccess<T> = Success<T> & { success: true };
 
@@ -64,14 +64,14 @@ export function yech<I>(issue: I): YIssue<I> {
 	};
 }
 
-export function yerr<E>(error: E): YError<E> {
-	return {
-		error,
-		fails: true,
-		success: false,
-		value: undefined,
-	};
-}
+// export function yerr<E>(error: E): YError<E> {
+// 	return {
+// 		error,
+// 		fails: true,
+// 		success: false,
+// 		value: undefined,
+// 	};
+// }
 
 export function yok(): YSuccess<void>;
 export function yok<T>(value: T): YSuccess<T>;

@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog][keepachangelog], and this project adheres to [Semantic Versioning][semver].
 
+[Unreleased]
+------------
+
+### Removed
+
+- remove `yerr` function to avoid conflict with previous `yerr` (renamed as `yech`) when upgrading (will be readded later)
+
+### Changed
+
+- rename `YError` to `YFailure`
+
 [v0.13.0] | 2026-12-19
 ----------------------
 
@@ -13,6 +24,7 @@ The format is based on [Keep a Changelog][keepachangelog], and this project adhe
 - rename partial-result helpers: `yep` to `toYSuccess`, `yres` to `toYResult`, and `YFailure` to `YIssue`
 - redefine `yerr` as a hard-error helper and add `yech` for recoverable issues
 - rename hybrid entry-point aliases: `xtryUnknown` to `xtrySyncOrAsync`, `xdeferUnknown` to `xdeferSyncOrAsync`, and `yresUnknown` to `toYResultSyncOrAsync`
+- rename type helpers: `AsyncFunction` to `AsyncFunctionFilter` and `SyncFunction` to `SyncFunctionFilter`
 
 ### Changed
 

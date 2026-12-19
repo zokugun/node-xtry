@@ -5,8 +5,8 @@ export { xdefer, xdeferAsync, xdeferSync } from './defer.js';
 
 export { parseJSON, parseJson } from './json.js';
 
-export type { AsyncYDResult, AsyncYResult, YDResult, YError, YIssue, YPResult, YResult, YSuccess } from './partial.js';
-export { yech, yerr, yok, YOK, YOK_FALSE, YOK_NULL, YOK_TRUE, YOK_UNDEFINED, toYResult, toYResultAsync, toYResultSync, toYSuccess } from './partial.js';
+export type { AsyncYDResult, AsyncYResult, YDResult, YFailure, YIssue, YPResult, YResult, YSuccess } from './partial.js';
+export { yech, yok, YOK, YOK_FALSE, YOK_NULL, YOK_TRUE, YOK_UNDEFINED, toYResult, toYResultAsync, toYResultSync, toYSuccess } from './partial.js';
 
 export type { AsyncDResult, AsyncResult, DResult, Failure, Result, Success } from './result.js';
 export { err, ok, OK, OK_FALSE, OK_NULL, OK_TRUE, OK_UNDEFINED } from './result.js';

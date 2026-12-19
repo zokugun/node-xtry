@@ -212,14 +212,13 @@ Because the returned function already encapsulates the try/catch logic, you can 
 ### Partial Helpers
 
 ```typescript
-type YError<E> = Failure<E> & { success?: false | undefined };
+type YFailure<E> = Failure<E> & { success?: false | undefined };
 type YIssue<I> = { fails: false; success: false; issue: I; value: undefined; error: undefined };
-type YPResult<T, E> = YError<E> | YSuccess<T>;
-type YResult<T, E, I> = YError<E> | YIssue<I> | YSuccess<T>;
+type YPResult<T, E> = YFailure<E> | YSuccess<T>;
+type YResult<T, E, I> = YFailure<E> | YIssue<I> | YSuccess<T>;
 type YSuccess<T> = Success<T> & { success: true };
 
 function yech<I>(issue: I): YIssue<I>;
-function yerr<E>(error: E): YError<E>;
 function yok<T>(value: T): YSuccess<T>;
 function toYResult<T, E>(result: MaybePromise<Result<T, E>>): MaybePromise<YPResult<T, E>>;
 function toYResultAsync<T, E>(promise: Promise<Result<T, E>>): Promise<YPResult<T, E>>;
